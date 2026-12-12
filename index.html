@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚗 Nile Motors | Egypt's Premier Car Store</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #fbbf24;
+            text-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #fff, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo span {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: #94a3b8;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        nav a:hover, nav a.active {
+            color: #fbbf24;
+            border-bottom-color: #fbbf24;
+        }
+
+        .header-contact {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fbbf24;
+            color: #0f172a;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .header-contact i {
+            font-size: 1.1rem;
+        }
+
+        .header-contact:hover {
+            background: #f59e0b;
+            transform: scale(1.02);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            min-height: 380px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero h2 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+            color: #f1f5f9;
+        }
+
+        .hero .btn {
+            background: #fbbf24;
+            color: #0f172a;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: 0.25s;
+            box-shadow: 0 8px 20px rgba(251, 191, 36, 0.4);
+            border: 2px solid transparent;
+        }
+
+        .hero .btn:hover {
+            background: transparent;
+            border-color: #fbbf24;
+            color: #fbbf24;
+            box-shadow: 0 8px 20px rgba(251, 191, 36, 0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem 3rem;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            margin: 2.5rem 0 2rem;
+            background: white;
+            padding: 1.2rem 2rem;
+            border-radius: 60px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #334155;
+        }
+
+        select, .search-box input {
+            padding: 10px 16px;
+            border-radius: 40px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            font-size: 0.95rem;
+            cursor: pointer;
+            outline: none;
+            transition: 0.2s;
+            min-width: 160px;
+        }
+
+        select:focus, .search-box input:focus {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .search-box input {
+            padding-left: 42px;
+            min-width: 220px;
+        }
+
+        /* Car Grid */
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            transition: 0.3s;
+            border: 1px solid #eef2f6;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -8px rgba(0, 0, 0, 0.15);
+            border-color: #fbbf24;
+        }
+
+        .car-image {
+            height: 200px;
+            background: #e9eef3;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .car-card:hover .car-image img {
+            transform: scale(1.04);
+        }
+
+        .price-tag {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(4px);
+            color: #fbbf24;
+            font-weight: 800;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+            border: 1px solid rgba(251, 191, 36, 0.5);
+        }
+
+        .car-info {
+            padding: 1.5rem 1.5rem 1.8rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .car-title h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .car-year {
+            background: #e2e8f0;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .car-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            margin: 12px 0 16px;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+
+        .car-specs i {
+            color: #fbbf24;
+            width: 18px;
+            margin-right: 5px;
+        }
+
+        .car-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .location {
+            font-size: 0.9rem;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .location i {
+            color: #fbbf24;
+        }
+
+        .btn-details {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-details:hover {
+            background: #fbbf24;
+            color: #0f172a;
+        }
+
+        /* No results */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 30px;
+            color: #64748b;
+            font-size: 1.2rem;
+            border: 2px dashed #cbd5e1;
+        }
+
+        /* Contact / CTA */
+        .cta-section {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 40px;
+            margin: 4rem 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .cta-text h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .cta-text p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .cta-form input {
+            padding: 14px 22px;
+            border-radius: 60px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            min-width: 240px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid #475569;
+        }
+
+        .cta-form input::placeholder {
+            color: #94a3b8;
+        }
+
+        .cta-form button {
+            background: #fbbf24;
+            color: #0f172a;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cta-form button:hover {
+            background: #f59e0b;
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 2rem 1.5rem;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        footer i {
+            color: #fbbf24;
+        }
+
+        /* Responsive */
+        @media (max-width: 750px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+                padding: 1rem;
+            }
+            .logo h1 { font-size: 1.6rem; }
+            .hero h2 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .filters { flex-direction: column; align-items: stretch; border-radius: 24px; }
+            .filter-group { flex-direction: column; align-items: flex-start; }
+            select, .search-box input { width: 100%; }
+            .cta-section { flex-direction: column; text-align: center; }
+            .cta-form { justify-content: center; width: 100%; }
+            .cta-form input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-car-side"></i>
+            <div>
+                <h1>Nile Motors</h1>
+                <span>EGYPT'S TRUSTED CAR MARKET</span>
+            </div>
+        </div>
+        <nav>
+            <a href="#" class="active">Home</a>
+            <a href="#">Inventory</a>
+            <a href="#">Sell Your Car</a>
+            <a href="#">About</a>
+            <a href="#" class="header-contact">
+                <i class="fas fa-phone-alt"></i> 0100 123 4567
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h2>Find Your Dream Car in Egypt</h2>
+        <p>New & used cars from trusted sellers across Cairo, Alexandria, and beyond.</p>
+        <a href="#" class="btn">Browse Cars <i class="fas fa-arrow-right"></i></a>
+    </section>
+
+    <!-- Main content -->
+    <div class="container">
+        <!-- Filter bar -->
+        <div class="filters">
+            <div class="filter-group">
+                <label><i class="fas fa-sliders-h"></i> Filter:</label>
+                <select id="brandFilter">
+                    <option value="all">All Brands</option>
+                    <option value="Toyota">Toyota</option>
+                    <option value="Hyundai">Hyundai</option>
+                    <option value="Nissan">Nissan</option>
+                    <option value="Kia">Kia</option>
+                    <option value="Mercedes">Mercedes</option>
+                    <option value="BMW">BMW</option>
+                </select>
+                <select id="cityFilter">
+                    <option value="all">All Cities</option>
+                    <option value="Cairo">Cairo</option>
+                    <option value="Alexandria">Alexandria</option>
+                    <option value="Giza">Giza</option>
+                    <option value="Luxor">Luxor</option>
+                </select>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by model...">
+            </div>
+        </div>
+
+        <!-- Car grid -->
+        <div class="car-grid" id="carGrid">
+            <!-- Cars will be rendered by JS -->
+        </div>
+
+        <!-- CTA section -->
+        <div class="cta-section">
+            <div class="cta-text">
+                <h2>Want to sell your car?</h2>
+                <p>Get a free valuation and reach thousands of buyers in Egypt.</p>
+            </div>
+            <div class="cta-form">
+                <input type="email" placeholder="Enter your email">
+                <button><i class="fas fa-paper-plane"></i> Get Started</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div>© 2025 Nile Motors — Egypt's car marketplace. All rights reserved.</div>
+        <div><i class="fas fa-map-pin"></i> 24 El-Thawra St, Heliopolis, Cairo</div>
+    </footer>
+
+    <script>
+        // Car inventory for Egypt (prices in EGP)
+        const cars = [
+            {
+                id: 1,
+                brand: 'Toyota',
+                model: 'Corolla',
+                year: 2022,
+                price: 950000,
+                city: 'Cairo',
+                km: 32000,
+                fuel: 'Petrol',
+                transmission: 'Automatic',
+                image: 'https://images.unsplash.com/photo-1623869675781-80aa31012a5a?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 2,
+                brand: 'Hyundai',
+                model: 'Elantra',
+                year: 2021,
+                price: 780000,
+                city: 'Giza',
+                km: 48000,
+                fuel: 'Petrol',
+                transmission: 'Automatic',
+                image: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 3,
+                brand: 'Nissan',
+                model: 'Sunny',
+                year: 2023,
+                price: 690000,
+                city: 'Alexandria',
+                km: 12000,
+                fuel: 'Petrol',
+                transmission: 'Manual',
+                image: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 4,
+                brand: 'Kia',
+                model: 'Sportage',
+                year: 2022,
+                price: 1250000,
+                city: 'Cairo',
+                km: 28000,
+                fuel: 'Petrol',
+                transmission: 'Automatic',
+                image: 'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 5,
+                brand: 'Mercedes',
+                model: 'C180',
+                year: 2020,
+                price: 2100000,
+                city: 'Cairo',
+                km: 52000,
+                fuel: 'Petrol',
+                transmission: 'Automatic',
+                image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 6,
+                brand: 'BMW',
+                model: '320i',
+                year: 2021,
+                price: 2450000,
+                city: 'Alexandria',
+                km: 39000,
+                fuel: 'Petrol',
+                transmission: 'Automatic',
+                image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 7,
+                brand: 'Toyota',
+                model: 'RAV4',
+                year: 2023,
+                price: 1750000,
+                city: 'Giza',
+                km: 8000,
+                fuel: 'Hybrid',
+                transmission: 'Automatic',
+                image: 'https://images.unsplash.com/photo-1581547822413-4b6b1b5b1b1b?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 8,
+                brand: 'Hyundai',
+                model: 'Tucson',
+                year: 2022,
+                price: 1350000,
+                city: 'Luxor',
+                km: 25000,
+                fuel: 'Petrol',
+                transmission: 'Automatic',
+                image: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 9,
+                brand: 'Kia',
+                model: 'Cerato',
+                year: 2021,
+                price: 820000,
+                city: 'Cairo',
+                km: 44000,
+                fuel: 'Petrol',
+                transmission: 'Automatic',
+                image: 'https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // DOM elements
+        const carGrid = document.getElementById('carGrid');
+        const brandFilter = document.getElementById('brandFilter');
+        const cityFilter = document.getElementById('cityFilter');
+        const searchInput = document.getElementById('searchInput');
+
+        // Format price with EGP
+        function formatPrice(price) {
+            return price.toLocaleString('en-EG') + ' EGP';
+        }
+
+        // Render cars based on filters
+        function renderCars() {
+            const brand = brandFilter.value;
+            const city = cityFilter.value;
+            const searchTerm = searchInput.value.toLowerCase().trim();
+
+            const filteredCars = cars.filter(car => {
+                const brandMatch = brand === 'all' || car.brand === brand;
+                const cityMatch = city === 'all' || car.city === city;
+                const searchMatch = searchTerm === '' || car.model.toLowerCase().includes(searchTerm) || car.brand.toLowerCase().includes(searchTerm);
+                return brandMatch && cityMatch && searchMatch;
+            });
+
+            if (filteredCars.length === 0) {
+                carGrid.innerHTML = `<div class="no-results"><i class="fas fa-car-crash" style="font-size:2.5rem; color:#fbbf24; margin-bottom:16px; display:block;"></i>No cars match your filter. Try adjusting your search.</div>`;
+                return;
+            }
+
+            let html = '';
+            filteredCars.forEach(car => {
+                html += `
+                    <div class="car-card">
+                        <div class="car-image">
+                            <img src="${car.image}" alt="${car.brand} ${car.model}" loading="lazy">
+                            <span class="price-tag">${formatPrice(car.price)}</span>
+                        </div>
+                        <div class="car-info">
+                            <div class="car-title">
+                                <h3>${car.brand} ${car.model}</h3>
+                                <span class="car-year">${car.year}</span>
+                            </div>
+                            <div class="car-specs">
+                                <span><i class="fas fa-tachometer-alt"></i>${car.km.toLocaleString()} km</span>
+                                <span><i class="fas fa-gas-pump"></i>${car.fuel}</span>
+                                <span><i class="fas fa-cog"></i>${car.transmission}</span>
+                            </div>
+                            <div class="car-footer">
+                                <span class="location"><i class="fas fa-map-marker-alt"></i>${car.city}</span>
+                                <button class="btn-details" onclick="alert('📞 Contact seller for ${car.brand} ${car.model} — ${formatPrice(car.price)}')">
+                                    <i class="fas fa-eye"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            carGrid.innerHTML = html;
+        }
+
+        // Event listeners
+        brandFilter.addEventListener('change', renderCars);
+        cityFilter.addEventListener('change', renderCars);
+        searchInput.addEventListener('input', renderCars);
+
+        // Initial render
+        renderCars();
+
+        // Simple interaction for "Browse Cars" hero button
+        document.querySelector('.hero .btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('.filters').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
